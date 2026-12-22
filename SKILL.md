@@ -153,3 +153,15 @@ Short, human, confident. Sentence case. No corporate filler.
 - Do not put more than one coral button on a screen.
 - Do not leave dead space in a column while the other column runs long.
   Rebalance the layout instead.
+
+## Motion: persistent
+
+Animation is continuous and persistent, present on scroll up and scroll down, on every interaction at any time. Not first-visit only, not once-only reveal that disappears after first interaction. Carry this through every page and screen.
+
+- Tokens: fast 140ms, base 220ms, reveal 560ms, hero 640ms, stagger 60ms, rise 18px, ease cubic-bezier(0.23,1,0.32,1), ease-out cubic-bezier(0.16,1,0.3,1). Transform and opacity only. No layout shift. No heavy animation library by default.
+- Persistent reveal: IntersectionObserver threshold about 0.12. Elements animate in every time they enter viewport, scrolling down or up. Do not unobserve after first reveal. Reset to pre-reveal state only when fully out of view, so re-entry replays cleanly without flicker while partly visible. Stagger 60ms, capped.
+- Hero entrance in reading order: photo settles scale 1.045 to 1 over 1100ms, headline, copy, search/action, trust line staggered. Replays on page entry.
+- Every interaction answers every time: cards lift 3-4px hover, press feedback, images scale 1.035 hover 600ms, arrows nudge 3px, chips pop scale 0.96 to 1.025 to 1 on selection, drawer slides 300ms with backdrop fade, FAQ/accordion smooth 300ms, focus transitions visible.
+- Content visible by default. Hiding only after JS confirms motion allowed. No-JS users see everything.
+- prefers-reduced-motion: fully respected. No reveal hiding, animations/transitions off, content forced visible.
+- Performance: transform/opacity only, no CLS, observer cleanup, re-run observer when lists/city/content change so new items animate and never stick hidden.

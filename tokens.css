@@ -75,6 +75,16 @@
   --ds-focus-outline: 2px solid var(--ds-focus);
   --ds-focus-offset: 2px;
   --ds-watermark-opacity: 0.1;
+
+  /* Motion: persistent, replays scroll up/down and every interaction */
+  --ds-motion-fast: 140ms;
+  --ds-motion-base: 220ms;
+  --ds-motion-reveal: 560ms;
+  --ds-motion-hero: 640ms;
+  --ds-motion-stagger: 60ms;
+  --ds-motion-rise: 18px;
+  --ds-motion-ease: cubic-bezier(0.23,1,0.32,1);
+  --ds-motion-ease-out: cubic-bezier(0.16,1,0.3,1);
 }
 
 /* Core components. */
@@ -169,4 +179,12 @@
     --ds-page-padding: var(--ds-page-padding-mobile);
     --ds-form-card-padding: var(--ds-space-4);
   }
+}
+
+/* Persistent reveal: toggle .is-inview via IntersectionObserver every entry/exit.
+   Do not unobserve after first reveal. Replay on scroll up and down. */
+.ds-reveal { opacity:0; transform:translateY(var(--ds-motion-rise)); transition:opacity var(--ds-motion-reveal) var(--ds-motion-ease-out), transform var(--ds-motion-reveal) var(--ds-motion-ease-out); transition-delay:calc(var(--ds-reveal-index,0) * var(--ds-motion-stagger)); }
+.ds-reveal.is-inview { opacity:1; transform:none; }
+@media (prefers-reduced-motion: reduce) {
+  .ds-reveal { opacity:1 !important; transform:none !important; transition:none !important; animation:none !important; }
 }

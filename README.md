@@ -30,3 +30,5 @@ this feel. The host project keeps its own name, logo and content.
 
 Cream carries the page, white carries cards, ink carries text, coral means
 act now.
+
+Motion is persistent: reveals replay on scroll up and down, every interaction answers every time, reduced-motion respected. See SKILL.md motion section and motion tokens.
