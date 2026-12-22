@@ -31,4 +31,4 @@ this feel. The host project keeps its own name, logo and content.
 Cream carries the page, white carries cards, ink carries text, coral means
 act now.
 
-Motion is persistent: reveals replay on scroll up and down, every interaction answers every time, reduced-motion respected. See SKILL.md motion section and motion tokens.
+Motion is persistent and optimized: reveal 420ms, hero 520ms, stagger 35ms capped at index 4, rise 12px, fast 140ms, base 220ms, image hover 350ms, ease cubic-bezier(0.23,1,0.32,1), ease-out cubic-bezier(0.16,1,0.3,1). Reveals replay on scroll up and down, entry-only transition with instant offscreen exit, one IntersectionObserver plus one MutationObserver, skip redundant writes, will-change animating only, no shadow transition, transform/opacity only, no CLS, reduced-motion and no-JS content visible. See SKILL.md motion section and motion tokens.

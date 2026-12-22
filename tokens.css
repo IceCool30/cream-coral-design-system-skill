@@ -76,13 +76,16 @@
   --ds-focus-offset: 2px;
   --ds-watermark-opacity: 0.1;
 
-  /* Motion: persistent, replays scroll up/down and every interaction */
+  /* Motion: persistent optimized, replays scroll up/down and every interaction.
+     Entry-only transition, instant offscreen exit, no shadow transition. */
   --ds-motion-fast: 140ms;
   --ds-motion-base: 220ms;
-  --ds-motion-reveal: 560ms;
-  --ds-motion-hero: 640ms;
-  --ds-motion-stagger: 60ms;
-  --ds-motion-rise: 18px;
+  --ds-motion-reveal: 420ms;
+  --ds-motion-hero: 520ms;
+  --ds-motion-image-hover: 350ms;
+  --ds-motion-stagger: 35ms;
+  --ds-motion-stagger-cap: 4;
+  --ds-motion-rise: 12px;
   --ds-motion-ease: cubic-bezier(0.23,1,0.32,1);
   --ds-motion-ease-out: cubic-bezier(0.16,1,0.3,1);
 }
@@ -181,10 +184,19 @@
   }
 }
 
-/* Persistent reveal: toggle .is-inview via IntersectionObserver every entry/exit.
-   Do not unobserve after first reveal. Replay on scroll up and down. */
-.ds-reveal { opacity:0; transform:translateY(var(--ds-motion-rise)); transition:opacity var(--ds-motion-reveal) var(--ds-motion-ease-out), transform var(--ds-motion-reveal) var(--ds-motion-ease-out); transition-delay:calc(var(--ds-reveal-index,0) * var(--ds-motion-stagger)); }
-.ds-reveal.is-inview { opacity:1; transform:none; }
+/* Persistent optimized reveal.
+   JS: create ONE IntersectionObserver once (threshold ~0.12) + ONE MutationObserver
+   registering new .ds-reveal nodes with it. Toggle .is-inview on every entry (scroll up
+   and down), remove it only when fully offscreen. Skip redundant writes: only toggle
+   when state changes. Add the motion-ready gate class on <html> only after JS confirms
+   motion is allowed, so no-JS and reduced-motion content stays visible.
+   Entry-only transition: transition lives on .is-inview only, so exit/reset offscreen
+   is instant with no transition. will-change only while .is-animating (JS removes it
+   on transitionend/transitioncancel). Never transition box-shadow. Transform/opacity
+   only, no CLS. Stagger delay capped at index 4. */
+.ds-motion-ready .ds-reveal { opacity:0; transform:translateY(var(--ds-motion-rise)); }
+.ds-motion-ready .ds-reveal.is-inview { opacity:1; transform:none; transition:opacity var(--ds-motion-reveal) var(--ds-motion-ease-out), transform var(--ds-motion-reveal) var(--ds-motion-ease-out); transition-delay:calc(min(var(--ds-reveal-index,0), var(--ds-motion-stagger-cap)) * var(--ds-motion-stagger)); }
+.ds-motion-ready .ds-reveal.is-animating { will-change:transform, opacity; }
 @media (prefers-reduced-motion: reduce) {
-  .ds-reveal { opacity:1 !important; transform:none !important; transition:none !important; animation:none !important; }
+  .ds-reveal { opacity:1 !important; transform:none !important; transition:none !important; animation:none !important; will-change:auto !important; }
 }

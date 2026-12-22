@@ -154,14 +154,18 @@ Short, human, confident. Sentence case. No corporate filler.
 - Do not leave dead space in a column while the other column runs long.
   Rebalance the layout instead.
 
-## Motion: persistent
+## Motion: persistent, optimized
 
 Animation is continuous and persistent, present on scroll up and scroll down, on every interaction at any time. Not first-visit only, not once-only reveal that disappears after first interaction. Carry this through every page and screen.
 
-- Tokens: fast 140ms, base 220ms, reveal 560ms, hero 640ms, stagger 60ms, rise 18px, ease cubic-bezier(0.23,1,0.32,1), ease-out cubic-bezier(0.16,1,0.3,1). Transform and opacity only. No layout shift. No heavy animation library by default.
-- Persistent reveal: IntersectionObserver threshold about 0.12. Elements animate in every time they enter viewport, scrolling down or up. Do not unobserve after first reveal. Reset to pre-reveal state only when fully out of view, so re-entry replays cleanly without flicker while partly visible. Stagger 60ms, capped.
-- Hero entrance in reading order: photo settles scale 1.045 to 1 over 1100ms, headline, copy, search/action, trust line staggered. Replays on page entry.
-- Every interaction answers every time: cards lift 3-4px hover, press feedback, images scale 1.035 hover 600ms, arrows nudge 3px, chips pop scale 0.96 to 1.025 to 1 on selection, drawer slides 300ms with backdrop fade, FAQ/accordion smooth 300ms, focus transitions visible.
-- Content visible by default. Hiding only after JS confirms motion allowed. No-JS users see everything.
+- Tokens: fast 140ms, base 220ms, reveal 420ms, hero 520ms, image hover 350ms, stagger 35ms capped at index 4 (max delay 140ms), rise 12px, ease cubic-bezier(0.23,1,0.32,1), ease-out cubic-bezier(0.16,1,0.3,1). Transform and opacity only. No CLS, no layout shift. No heavy animation library by default.
+- Persistent reveal: one IntersectionObserver created once for the page (threshold about 0.12), plus one MutationObserver that registers newly added reveal elements with that same observer. Elements animate in every time they enter the viewport, scrolling down or up. Do not unobserve after first reveal. Never create a new observer per element, per list change or per render; disconnect both observers only on teardown.
+- Entry-only transition, instant exit: the transition lives only on the entering/in-view state. Reset to the pre-reveal state only when fully offscreen, with no transition, so exit is instant and invisible and re-entry replays cleanly. No flicker while partly visible, no animated fade-out on scroll away.
+- Skip redundant writes: track each element's current state and only write class, style or attribute changes when the state actually changes. No repeated class toggles, style writes or delay recalculation for elements already in the target state.
+- will-change only while animating: set `will-change: transform, opacity` only for the duration of an animation (for example an `is-animating` class removed on `transitionend`/`transitioncancel`), never permanently on reveal, card or image classes.
+- No shadow transition: never transition `box-shadow`. Hover lift is transform only; any shadow change is instant/static, not animated.
+- Hero entrance in reading order over 520ms: headline, copy, search/action, trust line, staggered 35ms capped at index 4. Replays on page entry.
+- Every interaction answers every time: cards lift 3-4px on hover (base 220ms, transform only, no shadow transition), press feedback (fast 140ms), images scale 1.035 on hover over 350ms, arrows nudge 3px, chips pop scale 0.96 to 1.025 to 1 on selection, drawer slides with backdrop fade (base 220ms), FAQ/accordion smooth (base 220ms), focus transitions visible.
+- Content visible by default. Hiding only after JS confirms motion is allowed (gate the hidden pre-reveal state behind a JS-added motion-ready class). No-JS users see everything.
 - prefers-reduced-motion: fully respected. No reveal hiding, animations/transitions off, content forced visible.
-- Performance: transform/opacity only, no CLS, observer cleanup, re-run observer when lists/city/content change so new items animate and never stick hidden.
+- Performance: transform/opacity only, no CLS, one IntersectionObserver plus one MutationObserver, skip redundant writes, will-change animating only, entry-only transition with instant offscreen exit. New items from list, filter or content changes are picked up by the MutationObserver and never stick hidden.
