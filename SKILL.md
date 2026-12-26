@@ -172,6 +172,8 @@ Animation is continuous and persistent, present on scroll up and scroll down, on
 
 ## UI Slop Audit
 
+Apply this while building, from the first screen. Do not wait until the page is finished. Before marking any page done, run the UI slop audit on that page and remove anything that does not justify itself.
+
 Act as a Senior Product Designer, UX Engineer and Frontend Architect specialising in professional, production-grade web applications.
 
 Perform a comprehensive UI slop audit of my entire application.
