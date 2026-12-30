@@ -83,6 +83,10 @@
   --ds-motion-reveal: 420ms;
   --ds-motion-hero: 520ms;
   --ds-motion-image-hover: 350ms;
+  --ds-motion-hover-lift: 2px;
+  --ds-motion-card-hover-lift: 3px;
+  --ds-motion-image-hover-scale: 1.035;
+  --ds-motion-press-scale: 0.97;
   --ds-motion-stagger: 35ms;
   --ds-motion-stagger-cap: 4;
   --ds-motion-rise: 12px;
