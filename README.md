@@ -228,3 +228,5 @@ The next time your AI-generated website looks unfinished, resist the temptation 
 Sometimes the best design improvement is deleting half of what your AI coding assistant generated.
 
 Bookmark this before asking AI to make your website look premium again.
+
+Global interaction motion, locked 30 December 2026: hover/touch feedback on every clickable item on every page/screen, not homepage only. Hover lift 2px clickable, 3px cards, image scale 1.035, active press scale 0.97 fast 140ms, focus visible. Persistent scroll reveal replays up and down everywhere via shared GlobalMotion auto-tagging meaningful main blocks per route, optimized one observer system, transform/opacity only, no CLS, no shadow transition, reduced motion respected.
